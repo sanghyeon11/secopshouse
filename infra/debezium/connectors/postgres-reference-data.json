@@ -1,0 +1,19 @@
+{
+  "name": "secopshouse-postgres-reference-data",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "topic.prefix": "secopshouse",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "secops",
+    "database.password": "secops",
+    "database.dbname": "secopshouse",
+    "plugin.name": "pgoutput",
+    "publication.autocreate.mode": "filtered",
+    "slot.name": "secopshouse_reference_data",
+    "table.include.list": "public.users,public.assets,public.departments,public.ip_reputation",
+    "tombstones.on.delete": "false",
+    "decimal.handling.mode": "string",
+    "time.precision.mode": "adaptive_time_microseconds"
+  }
+}

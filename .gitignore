@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Java
+target/
+build/
+.gradle/
+out/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Docker and local volumes
+data/
+volumes/
+
+# Benchmark outputs
+benchmark/results/*.csv
+benchmark/results/*.json
+benchmark/results/*.md
+
+# Temporary files
+tmp/
+*.tmp
