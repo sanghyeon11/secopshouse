@@ -65,6 +65,56 @@ The first milestone focuses on a working local pipeline:
 5. expose search and statistics APIs
 6. run initial ClickHouse benchmark queries
 
+## Performance Targets
+
+The main project target is intentionally measurable:
+
+> Process a 100M-row synthetic security log dataset and sustain a 50K EPS ingestion workload on a single local node, while improving key ClickHouse search and aggregation queries by at least 70% compared with the baseline table design.
+
+### MVP Target
+
+```text
+Dataset size: 10M rows
+Ingestion throughput: 10K EPS
+Sustained load duration: 10+ minutes
+Data loss: 0 events
+Search API latency: p95 <= 500 ms
+Stats API latency: p95 <= 300 ms
+```
+
+### Portfolio Target
+
+```text
+Dataset size: 100M rows
+Ingestion throughput: 50K EPS
+Sustained load duration: 30+ minutes
+End-to-end ingestion delay: p95 <= 10 seconds
+Consumer lag recovery: within 3 minutes after load stops
+Search API latency: p95 <= 1 second
+Stats API latency: p95 <= 500 ms
+ClickHouse optimization: 70%+ improvement over baseline
+```
+
+### Stretch Target
+
+```text
+Dataset size: 300M rows
+Ingestion throughput: 100K EPS
+Sustained load duration: 10+ minutes
+End-to-end ingestion delay: p95 <= 15 seconds
+Search API latency: p95 <= 2 seconds
+Materialized view stats latency: p95 <= 200 ms
+Consumer restart recovery: 0 lost events
+```
+
+### CDC Target
+
+```text
+CDC throughput: 1K changes/sec
+CDC apply delay: p95 <= 5 seconds
+Consistency check: 100% pass between source DB and ClickHouse
+```
+
 ## Benchmark Focus
 
 SecOpsHouse treats ClickHouse performance as a first-class project output. The benchmark plan compares:

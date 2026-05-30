@@ -48,6 +48,60 @@ Real-Time Security Log Analytics Platform
 - Kubernetes/Helm 기반 배포 환경 구성
 - Prometheus/Grafana 기반 모니터링 구성
 
+## 확정 목표치
+
+대표 목표는 다음과 같이 잡는다.
+
+```text
+단일 로컬 노드 환경에서 1억 건 보안 로그 데이터셋과 50K EPS 수집 부하를 처리하고,
+ClickHouse 테이블 설계 최적화를 통해 주요 검색/집계 쿼리 성능을 baseline 대비 70% 이상 개선한다.
+```
+
+### MVP 목표
+
+```text
+데이터 규모: 1,000만 rows
+처리량: 10K EPS
+지속 시간: 10분 이상
+데이터 유실: 0건
+검색 API: p95 500ms 이하
+통계 API: p95 300ms 이하
+```
+
+### 포트폴리오 목표
+
+```text
+데이터 규모: 1억 rows
+처리량: 50K EPS
+지속 시간: 30분 이상
+End-to-End 적재 지연: p95 10초 이하
+Consumer Lag: 부하 종료 후 3분 이내 회복
+검색 API: p95 1초 이하
+통계 API: p95 500ms 이하
+ClickHouse 최적화: baseline 대비 70% 이상 개선
+```
+
+### Stretch 목표
+
+```text
+데이터 규모: 3억 rows
+처리량: 100K EPS
+지속 시간: 10분 이상
+End-to-End 적재 지연: p95 15초 이하
+검색 API: p95 2초 이하
+Materialized View 통계 API: p95 200ms 이하
+Consumer 재시작 후 데이터 유실 0건
+```
+
+### CDC 목표
+
+```text
+PostgreSQL 기준정보 변경 이벤트를 Debezium/Kafka를 통해 ClickHouse에 반영한다.
+CDC 처리량: 1K changes/sec
+CDC 반영 지연: p95 5초 이하
+정합성 검증: 원천 DB와 ClickHouse 간 100% 통과
+```
+
 ## 전체 아키텍처
 
 ```text

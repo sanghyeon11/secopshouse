@@ -37,6 +37,14 @@ policy_rules
 - compare source database and ClickHouse row counts
 - produce consistency reports
 
+## Performance Target
+
+```text
+CDC throughput: 1K changes/sec
+CDC apply delay: p95 <= 5 seconds
+Consistency check: 100% pass between source DB and ClickHouse
+```
+
 ## Portfolio Value
 
 This module connects the log analytics project to common data platform problems: external data integration, CDC, replay, consistency validation, and analytical enrichment.

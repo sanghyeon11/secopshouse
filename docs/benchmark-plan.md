@@ -23,6 +23,46 @@ bytes_out
 raw_message
 ```
 
+## Performance Targets
+
+The benchmark suite uses three target levels.
+
+### MVP Target
+
+```text
+Dataset size: 10M rows
+Ingestion throughput: 10K EPS
+Sustained load duration: 10+ minutes
+Data loss: 0 events
+Search API latency: p95 <= 500 ms
+Stats API latency: p95 <= 300 ms
+```
+
+### Portfolio Target
+
+```text
+Dataset size: 100M rows
+Ingestion throughput: 50K EPS
+Sustained load duration: 30+ minutes
+End-to-end ingestion delay: p95 <= 10 seconds
+Consumer lag recovery: within 3 minutes after load stops
+Search API latency: p95 <= 1 second
+Stats API latency: p95 <= 500 ms
+ClickHouse optimization: 70%+ improvement over baseline
+```
+
+### Stretch Target
+
+```text
+Dataset size: 300M rows
+Ingestion throughput: 100K EPS
+Sustained load duration: 10+ minutes
+End-to-end ingestion delay: p95 <= 15 seconds
+Search API latency: p95 <= 2 seconds
+Materialized view stats latency: p95 <= 200 ms
+Consumer restart recovery: 0 lost events
+```
+
 ## Table Variants
 
 ```text
